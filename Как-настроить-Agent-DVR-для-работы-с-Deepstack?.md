@@ -115,5 +115,7 @@ sensor:
 ```
 
 Вот так выглядит панель и сам сенсор в панели разработчика
-![image|498x273](upload://tRFu9OajfuVcdZPgm0ZP4zFIyXu.png) 
-![image|442x358](upload://8JbBZsBcv7GduxhJ7ERIQoHxZCc.png) 
+
+![image_22](https://user-images.githubusercontent.com/64090632/188039399-9f4a140d-51bf-42ff-a05e-c529774d1090.png)
+![image_23](https://user-images.githubusercontent.com/64090632/188039403-e9aaf75a-3c29-4cc7-a382-c151b46e2c26.png)
+
