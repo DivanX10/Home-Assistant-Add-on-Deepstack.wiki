@@ -10,4 +10,5 @@
 
 * [Создаем свою пользовательскую модель](https://github.com/DivanX10/Home-Assistant-Add-on-Deepstack/wiki/Создаем-свою-пользовательскую-модель)
 
+* [Создаем сенсор, который показывает свой или чужой](https://github.com/DivanX10/Home-Assistant-Add-on-Deepstack/wiki/Создаем-сенсор,-который-показывает-свой-или-чужой)
 
