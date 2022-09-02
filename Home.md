@@ -4,6 +4,8 @@
 
 * [Создаем сенсор который выводит имена и атрибуты](https://github.com/DivanX10/Home-Assistant-Add-on-Deepstack/wiki/Создаем-сенсор-который-выводит-имена-и-атрибуты)
 
+* [Как настроить Agent DVR для работы с Deepstack?](https://github.com/DivanX10/Home-Assistant-Add-on-Deepstack/wiki/Как-настроить-Agent-DVR-для-работы-с-Deepstack%3F)
+
 
 
 
