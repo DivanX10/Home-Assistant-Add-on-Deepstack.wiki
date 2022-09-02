@@ -59,7 +59,8 @@ sensor:
           device_class: "{{ state_attr('image_processing.detect_face_eufy_camera','device_class') }}"
 ```
 Создаем вспомогательный элемент число input_number.deepstack_confidence_face. Если делать через GUI
-![image|343x500](upload://ca1g78gLQOO1glkzkip2Zh7xSP0.png) 
+![image_01](https://user-images.githubusercontent.com/64090632/188037494-9591d3ab-dba9-442f-88f2-03822803722d.png)
+
 
 Если делать через через yaml. В файлик input_number.yaml
 ```
@@ -101,5 +102,7 @@ image_processing:
 **Рекомендация по обучению deepstack**
 Для правильной работы распознавания лиц deepstack я использую фото с разными углами, это позволит более правильно распознавать лица человека. Если загружать фото которые смотрят прямо, то при угловом обзоре часто будет ошибочное распознавание. Также обязательно нужно использовать уверенность, чем выше уверенность, тем правильнее будет опознавать лицо. Самый оптимальный вариант для распознавания лица, это уверенность не ниже 70. Поэтому я создал 
  
-![image|690x301](upload://vZY08U6hbTq8O4DbTMNnr5jyK9H.jpeg) 
+![persons faces](https://user-images.githubusercontent.com/64090632/188037405-03f95dce-d0de-4632-920f-8196f864aad3.jpeg)
+
+
 
