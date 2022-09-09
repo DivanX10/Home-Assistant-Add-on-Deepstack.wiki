@@ -1,6 +1,56 @@
 # ESPHome Ready4Sky шлюз для устройств Redmond
 
+## Основное
 
+#### Описание
+Компонент ready4sky призван заменить собой стандартный набор компонент для работы с BLE устройствами.
+Внимание! Работа компонента ограничена только устройствами Redmond.
+
+#### Установка
+В конфигурационный файл yaml добавить следующие строки:
+```
+external_components:
+  - source: github://KomX/ESPHome-Ready4Sky/components
+
+substitutions:
+  gate_id: Gate
+
+time:
+  platform: homeassistant 
+
+ready4sky:
+  id: my_ble_gate
+  scan_parameters:
+    monitor: false
+    interval: 150 ms 
+    window: 50 ms
+    duration: 30 s
+    active: true
+
+button:
+  - platform: restart ### сброс модуля
+    name: ${gate_id} Restart
+  - platform: template ### включение или выключение режима поиска новых устройст
+    name: ${gate_id} Scan New Devices
+    icon: mdi:magnify
+    entity_category: config
+    on_press:
+      - lambda: |-
+          id(my_ble_gate).set_monitor(!id(my_ble_gate).get_monitor());
+```
+
+#### Пояснение к коду
+* scan_parameters (Optional) Заголовок блока параметров. Отсутствие заголовка выставит параметры по умолчанию.
+* monitor (Optional, default=false) Параметр. В активном состоянии производится поиск устройств.
+* interval (Optional, default=150ms) Параметр. Задаёт интервал сканирования.
+* window (Optional, default=50ms) Параметр. Задаёт окно сканирования.
+* duration (Optional, default=30s) Параметр. Задаёт продолжительность сканирования.
+* active (Optional, default=true) Параметр. Задаёт режим сканирования активный/парссивный.
+
+Результаты мониторинга используются в компонентах SkyKettle, SkyIron и т.д.
+
+
+## Дополнительно
 <details>
   <summary><b>Добавляем компонент утюг</b></summary>
 
@@ -167,7 +217,7 @@ skyplug:
 * `id (Optional)` Идентификатор сущности для ESPHome. Указывается для использования сущности внутри скетча.
 * `controlling *(Required)` Заголовок группы переключателей.
 * `power (Optional)` Переключатель вкл./выкл.
-* `lock (Optional)` Переключатель блоктровки.
+* `lock (Optional)` Переключатель блокировки.
 * `name (Required)` Имя сущности в HA. Указывается для всех сущностей объявляемых для HA.
 * `id (Optional)` Идентификатор сущности для ESPHome. Указывается для использования сущности внутри скетча.
 
@@ -175,6 +225,53 @@ skyplug:
 </details>
 
 <details>
-  <summary><b>Добавляем компонет </b></summary>
+  <summary><b>Добавляем компонет датчик дыма</b></summary>
+
+### Установка
+
+В конфигурационный файл yaml добавить следующие строки:
+</details>
+
+<details>
+  <summary><b>Добавляем компонет кофеварка</b></summary>
+
+### Установка
+
+В конфигурационный файл yaml добавить следующие строки:
+
+```
+skycoffee:
+  - mac_address: CD:B5:51:6F:2E:E0
+    model: RCM-M1519S
+    informing:
+      work_cycles:
+        name: ${coffee} Work Cycles
+      work_time:
+        name: ${coffee} Work Time
+      signal_strength:
+        name: ${coffee} RSSI
+    controlling:
+      power:
+        name: ${coffee} Power
+      strength:
+        name: ${coffee} Strength
+      lock:
+        name: ${coffee} Lock
+```
+
+### Пояснения к коду
+* `mac_address (Required)` Параметр. MAC адрес.
+* `model (Required)` Параметр. Наименование модели.
+* `informing *(Optional)` Заголовок группы сенсоров. Не прописывайте, если ни один сенсор не выбран.
+* `signal_strength (Optional)` Сенсор уровня сигнала.
+* `work_cycles (Optional)` Сенсор количества включений.
+* `work_time (Optional)` Сенсор наработки (h).
+* `name (Required)` Имя сущности в HA. Указывается для всех сущностей объявляемых для HA.
+* `id (Optional)` Идентификатор сущности для ESPHome. Указывается для использования сущности внутри скетча.
+* `controlling *(Required)` Заголовок группы переключателей.
+* `power (Optional)` Переключатель вкл./выкл.
+* `lock (Optional)` Переключатель блокировки.
+* `name (Required)` Имя сущности в HA. Указывается для всех сущностей объявляемых для HA.
+* `id (Optional)` Идентификатор сущности для ESPHome. Указывается для использования сущности внутри скетча.
 
 </details>
