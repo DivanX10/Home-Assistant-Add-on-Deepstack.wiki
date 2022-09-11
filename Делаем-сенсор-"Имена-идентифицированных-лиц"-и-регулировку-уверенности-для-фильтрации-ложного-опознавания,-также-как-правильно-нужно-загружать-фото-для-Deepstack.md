@@ -6,7 +6,6 @@
 homeassistant:
   packages: !include_dir_named includes/packages # Размещаем любые конфигурации в папке packages
 ```
-
 **Как сделать сенсор c атрибутами?**
 
 Про создание сенсора с атрибутами читаем блог [Ивана Бессарабова](https://ivan.bessarabov.ru/wiki/home-assistant/template-sensor)
@@ -29,9 +28,9 @@ sensor:
           a: "{{ states('input_text.t_attribute') }}"
 ```
  
-В папке packages создаем файлик с любым именем, я назвал face_identify_deepstack_sensor.yaml
+В папке packages создаем файлик с любым именем, я назвал `face_identify_deepstack_sensor.yaml`
 
-В файлик face_identify_deepstack_sensor.yaml вставляем код, где image_processing.detect_face_eufy_camera это имя моей камеры (конфиг deepstack ниже) и еще я использую вспомогательный элемент число input_number.deepstack_confidence_face. Оно позволяет регулировать уверенность распознавания лица через lovelace. Вам вместо image_processing.detect_face_eufy_camera нужно указывать имя своей камеры
+В файлик `face_identify_deepstack_sensor.yaml` вставляем код, где `image_processing.detect_face_eufy_camera` это имя моей камеры (конфиг deepstack ниже) и еще я использую вспомогательный элемент число `input_number.deepstack_confidence_face`. Оно позволяет регулировать уверенность распознавания лица через lovelace. Вам вместо `image_processing.detect_face_eufy_camera` нужно указывать имя своей камеры
 
 ```
 sensor:
@@ -58,11 +57,15 @@ sensor:
           friendly_name: "{{ state_attr('image_processing.detect_face_eufy_camera','friendly_name') }}"
           device_class: "{{ state_attr('image_processing.detect_face_eufy_camera','device_class') }}"
 ```
-Создаем вспомогательный элемент число input_number.deepstack_confidence_face. Если делать через GUI
+Создаем в Home Assistant вспомогательный элемент число `input_number.deepstack_confidence_face`. 
+
+1) Если делать через GUI
+
 ![image_01](https://user-images.githubusercontent.com/64090632/188037494-9591d3ab-dba9-442f-88f2-03822803722d.png)
 
 
-Если делать через через yaml. В файлик input_number.yaml
+2) Если делать через через yaml. В файлик `input_number.yaml`
+
 ```
 deepstack_confidence_face:
   name: "Deepstack: Уверенность распознавания лица"
