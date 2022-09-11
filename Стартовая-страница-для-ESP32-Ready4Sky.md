@@ -15,3 +15,24 @@ RX(домофон) => TXD(USB TTL)
 TX(домофон) => RXD(USB TTL)
 ![image](https://user-images.githubusercontent.com/64090632/189538946-9d72aeb6-a7bc-4f73-a101-de0aff5bfb6b.png)
 
+3) На плате 3 версии отсутствует кнопка, поэтому нужно замкнуть контакты.
+ 
+![image](https://user-images.githubusercontent.com/64090632/189539059-19651e5c-d3ad-453a-ab00-9fcc0d70e255.png)
+
+4) Теперь, когда у нас все готово, перед тем, как плату подключим к компьютеру, сперва замыкаем контакты, я замкнул пинцетом, потом подключил USB-TTL CH340, а потом подал питание
+
+![image](https://user-images.githubusercontent.com/64090632/189539106-eb9c385b-d578-40f3-8ea3-20ff8cd6cebb.png)
+
+5) Для стирания прошивки с флеш памяти, я использовал Arduino IDE. Выбрал плату `Generic ESP8266 Module ` и выставил в Upload Speed 115200, далее выбрал скетч WiFi Scan
+> Скетч можно выбрать любой, просто WiFi Scan хорош тем, что можно в мониторе увидеть, что прошивка залилась успешно и плата видит WiFi сеть
+
+![image](https://user-images.githubusercontent.com/64090632/189539209-fde847f3-c3bd-45e9-a8aa-4c30982ba938.png)
+![image](https://user-images.githubusercontent.com/64090632/189539156-6afb2c2d-549b-452e-8cd8-5c979c9aeb5c.png)
+
+6) После успешного стирания старой прошивки и заливки другой прошивки, в ESPHome скомпилируем прошивку для домофона и заливаем прошивку через ESPHome Flasher.
+
+![image](https://user-images.githubusercontent.com/64090632/189539452-bd09f0a3-218a-4724-a71d-61710b478a8e.png)
+![image](https://user-images.githubusercontent.com/64090632/189539448-d685f2fb-02c2-4676-88b3-6cfe2e4c4437.png)
+
+После этого домофон начнет снова работать.
+
